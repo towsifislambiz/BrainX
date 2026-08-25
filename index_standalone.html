@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRAINX - First Personal Brain Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #B5CDE5;
+      color: #142238;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .text-gradient-brain {
+      background: linear-gradient(135deg, #A3C0E2 0%, #7B99BB 50%, #587BA9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .liquid-glass-navbar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.3) 100%);
+      backdrop-filter: blur(35px) saturate(210%);
+      -webkit-backdrop-filter: blur(35px) saturate(210%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 20px 50px rgba(15, 30, 60, 0.12),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.4);
+    }
+
+    .glass-pill-nav {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(230, 242, 255, 0.6) 100%);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 15px rgba(20, 35, 60, 0.06), inset 0 1px 2px rgba(255, 255, 255, 1);
+    }
+
+    .glass-sphere-play {
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.65) 0%, rgba(245, 110, 110, 0.38) 42%, rgba(200, 45, 45, 0.55) 100%);
+      backdrop-filter: blur(14px) saturate(190%);
+      -webkit-backdrop-filter: blur(14px) saturate(190%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 20px 45px rgba(220, 50, 50, 0.35),
+        inset 0 6px 14px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 14px rgba(130, 20, 20, 0.4);
+    }
+
+    .glass-card-learners {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 215, 225, 0.3) 50%, rgba(255, 255, 255, 0.25) 100%);
+      backdrop-filter: blur(35px) saturate(210%);
+      -webkit-backdrop-filter: blur(35px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 16px 36px rgba(20, 34, 56, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      border-radius: 22px;
+    }
+
+    .glass-card-insights {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.2) 100%);
+      backdrop-filter: blur(40px) saturate(220%);
+      -webkit-backdrop-filter: blur(40px) saturate(220%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 30px 60px -10px rgba(20, 34, 56, 0.12), inset 0 1px 3px rgba(255, 255, 255, 0.6);
+      border-radius: 26px;
+    }
+
+    .glass-card-sessions {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.22) 100%);
+      backdrop-filter: blur(45px) saturate(230%);
+      -webkit-backdrop-filter: blur(45px) saturate(230%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 35px 70px -12px rgba(20, 34, 56, 0.15), inset 0 1px 3px rgba(255, 255, 255, 0.65);
+      border-radius: 32px;
+    }
+
+    .glass-stat-subcard {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-top: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden bg-[#B5CDE5]">
+
+  <!-- 1. FULLSCREEN UNIFIED VIDEO BACKGROUND -->
+  <div class="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+    <video id="brainVideo" class="w-full h-full object-cover object-[62%_center] opacity-95 filter contrast-[105%] brightness-[102%]" autoplay loop muted playsinline>
+      <source src="assets/video/brain-rotating.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Atmospheric Light Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-r from-[#B5CDE5]/65 via-[#B5CDE5]/20 to-transparent pointer-events-none z-[1]"></div>
+
+  <!-- Giant Subtle Background Watermark on Lower Left -->
+  <div class="absolute -bottom-16 left-0 text-[320px] font-black text-white/[0.12] tracking-tighter select-none pointer-events-none z-[1] leading-none">
+    A
+  </div>
+
+  <!-- Radar Ticks Ring Centered Exactly on 3D Brain (x: 62%, y: 48%) -->
+  <div class="absolute top-[48%] left-[62%] -translate-x-1/2 -translate-y-1/2 w-[760px] h-[760px] pointer-events-none z-[2]">
+    <img src="assets/radar_inline.svg" class="w-full h-full opacity-60" alt="Radar Grid">
+  </div>
+
+  <!-- Center Play Glass Sphere on Brain (x: 62%, y: 49%) -->
+  <button id="playSphereBtn" class="glass-sphere-play absolute top-[49%] left-[62%] -translate-x-1/2 -translate-y-1/2 w-[110px] h-[110px] rounded-full z-30 flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-108 focus:outline-none pointer-events-auto">
+    <svg id="playIcon" class="w-8 h-8 text-white fill-current translate-x-0.5" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z"/>
+    </svg>
+    <svg id="pauseIcon" class="w-8 h-8 text-white fill-current hidden" viewBox="0 0 24 24">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+    </svg>
+  </button>
+
+  <!-- 1. Active Learners Card (Top-Right of Brain: top-[21%], right-[11%]) -->
+  <div class="pointer-events-auto absolute top-[21%] right-[11%] glass-card-learners px-5 py-2.5 flex items-center gap-3.5 z-30">
+    <div class="flex -space-x-2.5 overflow-hidden">
+      <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white/90 object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="1">
+      <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white/90 object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="2">
+      <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white/90 object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="3">
+      <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white/90 object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80" alt="4">
+      <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white/90 object-cover" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&auto=format&fit=crop&q=80" alt="5">
+    </div>
+    <div>
+      <p class="text-sm font-black text-white leading-none">544+</p>
+      <p class="text-[11px] font-semibold text-white/80 mt-0.5">Active Learners</p>
+    </div>
+  </div>
+
+  <!-- 2. Neural Insights Card (Bottom-Left of Brain: bottom-[21%], left-[38%]) -->
+  <div class="pointer-events-auto absolute bottom-[21%] left-[38%] glass-card-insights p-5 w-[250px] z-20">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="w-11 h-11 rounded-2xl bg-white/20 border border-white/40 flex items-center justify-center p-1.5 shadow-sm">
+        <img src="public/assets/brain_thumbnail.svg" class="w-full h-full object-contain" alt="Brain Thumbnail">
+      </div>
+      <div>
+        <p class="text-[10px] font-bold text-white/70 uppercase tracking-widest leading-none">Neural</p>
+        <h4 class="text-base font-extrabold text-white leading-tight mt-0.5">Insights</h4>
+      </div>
+    </div>
+    <div class="w-full h-12 relative flex items-center pt-1">
+      <svg class="w-full h-14 overflow-visible" viewBox="0 0 190 55" fill="none">
+        <path d="M 0,38 Q 30,22 65,42 T 135,32 T 190,44" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+        <path d="M 0,32 Q 35,46 72,18 T 142,24 T 190,12" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+        <circle cx="72" cy="18" r="4.5" fill="#FFFFFF" fill-opacity="0.4"/>
+        <circle cx="72" cy="18" r="2.8" fill="#FFFFFF"/>
+        <circle cx="142" cy="24" r="4.5" fill="#FFFFFF" fill-opacity="0.4"/>
+        <circle cx="142" cy="24" r="2.8" fill="#FFFFFF"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 3. Sessions Tracked Card (Bottom-Right of Brain: top-[39%], right-[8%]) -->
+  <div class="pointer-events-auto absolute top-[39%] right-[8%] glass-card-sessions p-6 w-[275px] z-20 space-y-3.5">
+    <div class="relative flex flex-col items-center justify-center pt-1">
+      <div class="w-48 h-24 flex items-center justify-center">
+        <img src="assets/gauge_inline.svg" class="w-full h-full" alt="Gauge Ticks">
+      </div>
+      <div class="absolute bottom-0 text-center">
+        <h3 class="text-3xl font-black text-white leading-none tracking-tight">345</h3>
+        <p class="text-[10px] font-semibold text-white/80 mt-0.5">sessions tracked</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5 pt-1">
+      <div class="glass-stat-subcard p-2.5">
+        <div class="w-4 h-4 mb-1 text-white">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="18" height="10" rx="4" />
+            <path d="M7 12h10" />
+          </svg>
+        </div>
+        <p class="text-sm font-extrabold text-white leading-none">24K</p>
+        <p class="text-[9px] font-medium text-white/80 mt-0.5">data points</p>
+      </div>
+
+      <div class="glass-stat-subcard p-2.5">
+        <div class="w-4 h-4 mb-1 text-white">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.25c2.31 0 4.398.94 5.9 2.464 1.5 1.524 2.1 3.612 2.1 5.922 0 4.556-3.694 8.25-8 8.25s-8-3.694-8-8.25c0-2.31.6-4.398 2.1-5.922C7.602 3.19 9.69 2.25 12 2.25z"/>
+            <path d="M12 12a3 3 0 0 0-3 3c0 1.657 1.343 3 3 3s3-1.343 3-3a3 3 0 0 0-3-3z"/>
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1">
+          <p class="text-sm font-extrabold text-white leading-none">1.33</p>
+          <span class="text-[10px] font-bold text-emerald-400">↗</span>
+        </div>
+        <p class="text-[9px] font-medium text-white/80 mt-0.5">avg score</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="relative z-40 w-full max-w-[1380px] mx-auto px-7 lg:px-10 py-3.5 my-5 rounded-full liquid-glass-navbar flex items-center justify-between pointer-events-auto">
+    <div class="flex items-center gap-3.5">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center filter drop-shadow-[0_2px_8px_rgba(20,40,70,0.15)]">
+        <svg viewBox="0 0 40 40" class="w-full h-full" fill="none">
+          <circle cx="20" cy="20" r="18" fill="url(#brainx-grad)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.95" />
+          <path d="M13 13 L27 27" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M27 13 L13 27" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" />
+          <path d="M12 16 C 9 18, 9 22, 12 24" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+          <path d="M28 16 C 31 18, 31 22, 28 24" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="3.5" fill="#FFFFFF" />
+          <circle cx="20" cy="20" r="1.8" fill="#182848" />
+          <defs>
+            <linearGradient id="brainx-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B2CCEC" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#4A75B3" stop-opacity="0.75" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="flex items-baseline tracking-widest font-black text-xl uppercase">
+        <span class="text-[#142238]">BRAIN</span>
+        <span class="text-[#4D76B8]">X</span>
+      </div>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-10 text-sm font-semibold text-[#142238]/80">
+      <div class="relative flex flex-col items-center py-1">
+        <a href="#home" class="font-extrabold text-[#142238] tracking-tight">Home</a>
+        <span class="absolute -bottom-1 w-7 h-[3px] rounded-full bg-gradient-to-r from-[#4D76B8] to-[#7B99BB] shadow-[0_1px_6px_rgba(77,118,184,0.6)]"></span>
+      </div>
+      <a href="#courses" class="hover:text-[#142238] transition-colors tracking-tight">Courses</a>
+      <a href="#trainers" class="hover:text-[#142238] transition-colors tracking-tight">Trainers</a>
+      <a href="#pricing" class="hover:text-[#142238] transition-colors tracking-tight">Pricing</a>
+    </nav>
+
+    <div class="flex items-center gap-6">
+      <a href="#contact" class="glass-pill-nav px-7 py-2.5 rounded-full text-[11px] font-extrabold tracking-widest text-[#142238] uppercase hover:bg-white/90 transition-all duration-300 shadow-sm">
+        CONTACT US
+      </a>
+      <button class="w-7 h-7 flex flex-col justify-center items-center gap-1.5 text-[#142238] focus:outline-none cursor-pointer">
+        <span class="w-5 h-[2px] bg-[#142238] rounded-full"></span>
+        <span class="w-5 h-[2px] bg-[#142238] rounded-full"></span>
+        <span class="w-5 h-[2px] bg-[#142238] rounded-full"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Column: Upgraded Hero Content with Gradient BRAIN (Exact Match to media_1787682900615.png) -->
+  <div class="absolute top-[18%] left-[7%] w-[450px] pointer-events-auto z-20">
+    <h1 class="flex flex-col text-6xl sm:text-7xl lg:text-[88px] font-black leading-[0.88] tracking-[-0.035em] uppercase w-fit">
+      <span class="text-[#182848]">FIRST</span>
+      <span class="text-[#182848]">PERSONAL</span>
+      <span class="text-gradient-brain self-end text-right">BRAIN</span>
+      <span class="text-[#182848] self-end text-right">TRAINER</span>
+    </h1>
+
+    <p class="mt-8 text-sm sm:text-base font-semibold text-[#1E2F50] max-w-[360px] leading-[1.6]">
+      Train your mind with precision,<br class="hidden sm:block">
+      adapt in real time, and unlock<br class="hidden sm:block">
+      measurable cognitive performance.
+    </p>
+
+    <div class="mt-8">
+      <button class="h-16 px-2 pr-7 rounded-full bg-white/70 backdrop-blur-md border border-white/90 shadow-[0_10px_25px_rgba(20,35,60,0.08)] flex items-center gap-4 transition-all duration-300 hover:scale-103 cursor-pointer">
+        <div class="w-12 h-12 rounded-full bg-[#A1BCD8] flex items-center justify-center p-2.5 shadow-inner text-white group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white stroke-[2]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 3a3.5 3.5 0 0 0-3.5 3.5c0 .32.04.64.13.94A4.5 4.5 0 0 0 3 11c0 1.8 1.1 3.3 2.67 3.94A4 4 0 0 0 9.5 21c.7 0 1.36-.17 1.95-.48.17-.09.35-.19.55-.29.2.1.38.2.55.29.59.31 1.25.48 1.95.48a4 4 0 0 0 3.83-6.06A4.5 4.5 0 0 0 21 11a4.5 4.5 0 0 0-3.13-4.06c.09-.3.13-.62.13-.94A3.5 3.5 0 0 0 14.5 3c-1.3 0-2.4.7-3 1.73A3.48 3.48 0 0 0 9.5 3z" />
+            <path d="M12 4.5v15" />
+            <path d="M8.5 8c1 .8 2 1.2 3.5 1.2" />
+            <path d="M15.5 8c-1 .8-2 1.2-3.5 1.2" />
+            <path d="M6.5 12.5c1.5 0 3 .5 4 1.8" />
+            <path d="M17.5 12.5c-1.5 0-3 .5-4 1.8" />
+            <path d="M8 17c1.2 0 2.3-.4 3.2-1.2" />
+            <path d="M16 17c-1.2 0-2.3-.4-3.2-1.2" />
+          </svg>
+        </div>
+        <span class="text-base font-extrabold text-[#182848] tracking-tight">Start Training</span>
+        <svg class="w-4 h-4 text-[#182848] stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mt-14 flex items-center gap-4 text-[#182848]">
+      <span class="text-sm font-bold text-[#182848]/80 tracking-wider">01</span>
+      <div class="w-12 h-[2px] bg-[#182848]/70 rounded-full"></div>
+      <span class="text-2xl font-black text-[#182848] tracking-tight">02</span>
+    </div>
+  </div>
+
+  <!-- Bottom Right Corner Emblem with BRAINX / Photorealistic 3D Brain -->
+  <footer class="absolute bottom-8 right-10 pointer-events-auto z-20">
+    <div class="flex items-start gap-4">
+      <div class="text-left flex flex-col justify-start pt-5">
+        <p class="text-base sm:text-[17px] font-extrabold tracking-tight text-[#1C2D4B] uppercase leading-[1.08]">YOUR</p>
+        <p class="text-base sm:text-[17px] font-extrabold tracking-tight text-[#1C2D4B] uppercase leading-[1.08]">MIND</p>
+        <p class="text-base sm:text-[17px] font-extrabold tracking-tight text-[#1C2D4B] uppercase leading-[1.08]">UPGRADED</p>
+      </div>
+      <div class="w-20 h-20 flex items-center justify-center">
+        <img src="assets/brain_upgraded_3d.png" class="w-full h-full object-contain" alt="3D Porcelain Brain Sculpture">
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const brainVideo = document.getElementById('brainVideo');
+    const playBtn = document.getElementById('playSphereBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+
+    playBtn.addEventListener('click', () => {
+      if (brainVideo.paused) {
+        brainVideo.play();
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        brainVideo.pause();
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

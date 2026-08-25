@@ -1,0 +1,48 @@
+<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="iceGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="35%" stop-color="#C2DCF8" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#7EA9DC" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#365C91" stop-opacity="0.9" />
+    </radialGradient>
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B87BD" />
+      <stop offset="100%" stop-color="#1B3A68" />
+    </linearGradient>
+    <filter id="dropGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#183660" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#dropGlow)">
+    <!-- Left Hemisphere -->
+    <path d="M 68 15 C 48 15, 30 25, 25 45 C 20 60, 24 75, 34 85 C 40 92, 50 96, 60 98 C 65 99, 68 96, 68 90 Z" fill="url(#iceGlow)" stroke="#FFFFFF" stroke-width="1.2"/>
+    <!-- Left Sulci / Gyri folds -->
+    <path d="M 32 38 Q 45 32 55 40 Q 38 48 42 62 Q 58 56 65 65" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 30 55 Q 42 60 48 72 Q 56 68 62 80" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 45 24 Q 58 28 65 35" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Right Hemisphere -->
+    <path d="M 72 15 C 92 15, 110 25, 115 45 C 120 60, 116 75, 106 85 C 100 92, 90 96, 80 98 C 75 99, 72 96, 72 90 Z" fill="url(#iceGlow)" stroke="#FFFFFF" stroke-width="1.2"/>
+    <!-- Right Sulci / Gyri folds -->
+    <path d="M 108 38 Q 95 32 85 40 Q 102 48 98 62 Q 82 56 75 65" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 110 55 Q 98 60 92 72 Q 84 68 78 80" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+    <path d="M 95 24 Q 82 28 75 35" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Central Fissure -->
+    <line x1="70" y1="15" x2="70" y2="92" stroke="#1D3E70" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+    <line x1="70" y1="18" x2="70" y2="90" stroke="#87B4EC" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- Brainstem and Cerebellum -->
+    <path d="M 58 92 C 58 98, 62 108, 65 118 C 67 125, 68 132, 68 135 L 72 135 C 72 132, 73 125, 75 118 C 78 108, 82 98, 82 92 Z" fill="url(#stemGrad)" stroke="#74A2DA" stroke-width="1"/>
+    
+    <!-- Cranial Nerve Branches / Filaments -->
+    <path d="M 64 112 Q 52 116 48 124 M 64 118 Q 55 125 52 132" fill="none" stroke="#3A66A2" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 76 112 Q 88 116 92 124 M 76 118 Q 85 125 88 132" fill="none" stroke="#3A66A2" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="48" cy="124" r="1.5" fill="#5B8DC9"/>
+    <circle cx="52" cy="132" r="1.5" fill="#5B8DC9"/>
+    <circle cx="92" cy="124" r="1.5" fill="#5B8DC9"/>
+    <circle cx="88" cy="132" r="1.5" fill="#5B8DC9"/>
+  </g>
+</svg>
